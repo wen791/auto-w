@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学术论文搜索引擎</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 学术论文搜索引擎</h1>
+            <p>基于arXiv的智能论文检索系统</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="输入您要搜索的论文主题、关键词或作者...">
+                <button id="searchBtn">搜索</button>
+            </div>
+            <div class="filters">
+                <select id="categoryFilter">
+                    <option value="">所有分类</option>
+                    <option value="cs">计算机科学</option>
+                    <option value="cs.AI">人工智能</option>
+                    <option value="cs.LG">机器学习</option>
+                    <option value="cs.CV">计算机视觉</option>
+                    <option value="math">数学</option>
+                    <option value="physics">物理学</option>
+                    <option value="stat">统计学</option>
+                </select>
+                <input type="number" id="yearFilter" placeholder="年份筛选" min="2000" max="2024">
+                <select id="sortBy">
+                    <option value="relevance">按相关性排序</option>
+                    <option value="submittedDate">按提交日期排序</option>
+                    <option value="lastUpdatedDate">按更新日期排序</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>正在搜索arXiv论文库...</p>
+            </div>
+            
+            <div id="results" class="results hidden">
+                <div class="results-header">
+                    <h3>搜索结果</h3>
+                    <div id="resultsCount" class="results-count"></div>
+                </div>
+                <div id="resultsList"></div>
+            </div>
+
+            <div id="noResults" class="no-results hidden">
+                <h3>未找到相关论文</h3>
+                <p>尝试调整搜索关键词或筛选条件</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
